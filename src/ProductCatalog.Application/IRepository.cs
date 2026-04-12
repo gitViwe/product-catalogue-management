@@ -1,6 +1,6 @@
 namespace ProductCatalog.Application;
 
-public interface IRepository<T> where T : class
+public interface IRepository<T> where T : class, IEntity
 {
     IQueryable<T> AsQueryable();
     Task<T?> GetByIdAsync(int id);

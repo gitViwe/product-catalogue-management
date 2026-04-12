@@ -26,7 +26,7 @@ import { Product } from '../../core/models/product.model';
           <tr>
             <th>SKU</th>
             <th>Name</th>
-            <th>Category Path</th>
+            <th>Description</th>
             <th>Price</th>
             <th>Stock</th>
             <th>Actions</th>

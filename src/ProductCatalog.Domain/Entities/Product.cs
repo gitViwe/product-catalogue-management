@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ProductCatalog.Domain.Entities;
 
-public class Product : IComparable<Product>
+public class Product : IComparable<Product>, IEntity
 {
     [Key]
     public int Id { get; set; }

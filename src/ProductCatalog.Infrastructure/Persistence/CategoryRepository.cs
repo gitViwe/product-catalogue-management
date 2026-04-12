@@ -1,5 +1,3 @@
-using ProductCatalog.Application;
-
 namespace ProductCatalog.Infrastructure.Persistence;
 
 public class CategoryRepository : IRepository<Category>
