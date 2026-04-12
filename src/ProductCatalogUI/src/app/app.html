@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="nav-logo">ProductCatalog</a>
+    <ul class="nav-links">
+      <li><a routerLink="/products" routerLinkActive="active">Products</a></li>
+      <li><a routerLink="/categories" routerLinkActive="active">Categories</a></li>
+      <li>
+        <a routerLink="/products/new" class="btn-primary">+ Add Product</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="content-container">
+  <router-outlet />
+</main>
