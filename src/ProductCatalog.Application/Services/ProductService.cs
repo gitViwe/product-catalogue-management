@@ -37,12 +37,11 @@ public class ProductService(IRepository<Product> productRepo, CategoryService ca
         var items = query
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(x => ProductReadDto.FromEntity(x))
             .ToList();
         
         items.Sort(); 
 
-        return new PagedResult<ProductReadDto>(items, totalCount, page, pageSize);
+        return new PagedResult<ProductReadDto>(items.Select(ProductReadDto.FromEntity), totalCount, page, pageSize);
     }
 
     public async Task<ProductReadDto?> GetProductByIdAsync(int id)
