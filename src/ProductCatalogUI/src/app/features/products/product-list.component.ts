@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
+import { CategoryNode } from '../../core/models/category.model';
 
 @Component({
   selector: 'app-product-list',
@@ -13,6 +14,17 @@ import { Product } from '../../core/models/product.model';
     <div class="header-actions">
       <h2>Product Catalog</h2>
       <a routerLink="/products/new" class="btn btn-primary">+ New Product</a>
+    </div>
+
+    <div class="filter-container" style="margin-bottom: 20px;">
+      <label for="categoryFilter">Filter by Category: </label>
+      <select id="categoryFilter" (change)="onCategoryChange($event)">
+        <option value="">All Categories</option>
+
+        @for (cat of categories(); track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
     </div>
 
     <div class="search-bar">
@@ -86,16 +98,29 @@ export class ProductListComponent implements OnInit {
 
   products = signal<Product[]>([]);
   searchTerm = '';
+  categories = signal<CategoryNode[]>([]);
+  selectedCategoryId = signal<number | undefined>(undefined);
 
   ngOnInit() {
     this.loadProducts();
+    this.loadCategories();
   }
 
   loadProducts() {
-    this.productService.getProducts(1, 50, this.searchTerm).subscribe({
+    this.productService.getProducts(1, 50, this.searchTerm, this.selectedCategoryId()).subscribe({
       next: (result) => this.products.set(result.items),
       error: (err) => console.error('Failed to load products', err)
     });
+  }
+
+  loadCategories() {
+    this.productService.getCategories().subscribe(data => this.categories.set(data));
+  }
+
+  onCategoryChange(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    this.selectedCategoryId.set(value ? Number(value) : undefined);
+    this.loadProducts(); // Refresh list with filter
   }
 
   deleteProduct(id: number) {
