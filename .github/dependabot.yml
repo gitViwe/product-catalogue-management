@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/src"                 # ProductCatalog.sln and its projects live here
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "npm"
+    directory: "/src/ProductCatalogUI"   # package.json and package-lock.json
+    schedule:
+      interval: "weekly"
